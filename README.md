@@ -230,17 +230,4 @@ Las dos bases de datos tienen columnas con nombres distintos para el mismo conce
 - Los **ejemplos few-shot** en el system prompt que muestran el patrón `UNION ALL` correcto
 - La **capacidad de autocorrección** del ciclo ReAct, que detecta errores SQL y los repara en la siguiente iteración
 
----
 
-## 🚀 Cómo ejecutar
-
-1. Abre el notebook en Google Colab
-2. Ve a [console.groq.com](https://console.groq.com) → crea una API Key (`gsk_...`)
-3. Pega la key en la **Celda 2**
-4. Sube los dos archivos CSV al entorno de Colab
-5. Ejecuta las celdas en orden: **1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9**
-
----
-
-*Datos: Incendios Forestales México 2015–2025 · CONAFOR*  
-*Stack: Groq · Llama 3.3 70B · SQLite · Pandas · Google Colab*
