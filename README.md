@@ -1,237 +1,234 @@
-# 🤖 Agente SQL — Incendios Forestales México (2015–2025)
-
-**Laboratorio de Agentes de IA · Ciencia de Datos · Cuarto Semestre**
-
-Este proyecto implementa un **agente ReAct** que convierte preguntas en lenguaje natural a consultas SQL, las ejecuta sobre datos reales de incendios forestales de México y responde en español. Todo construido sin frameworks externos — solo Groq + Python puro.
-
+# 🤖 SQL Agent — Mexico Wildfire Data (2015–2025)
+ 
+**AI Agents Lab · Data Science · Fourth Semester**
+ 
+This project implements a **ReAct agent** that converts natural language questions into SQL queries, executes them on real wildfire data from Mexico, and responds in Spanish. Built entirely without external frameworks — just Groq + pure Python.
+ 
 ---
-
-## 🛠️ Tecnologías utilizadas
-
-| Herramienta | Función | Costo |
+ 
+## 🛠️ Technologies used
+ 
+| Tool | Purpose | Cost |
 |---|---|---|
-| **Groq API** (Llama 3.3 70B) | Cerebro del agente — genera el SQL | Gratis |
-| **SQLite** | Base de datos en memoria | Gratis |
-| **Pandas** | Lectura de CSVs y visualización | Gratis |
-| **Google Colab** | Entorno de ejecución | Gratis |
-
+| **Groq API** (Llama 3.3 70B) | Agent brain — generates the SQL | Free |
+| **SQLite** | In-memory database | Free |
+| **Pandas** | CSV reading and result display | Free |
+| **Google Colab** | Runtime environment | Free |
+ 
 ---
-
-## 🗄️ Bases de datos
-
-## 🗄️ Bases de datos
-
-El agente trabaja con **dos tablas simultáneamente** (requisito R7 — Multi-BD):
-
-| Tabla SQLite | Archivo fuente | Separador | Registros | Acceso |
+ 
+## 🗄️ Databases
+ 
+The agent works with **two tables simultaneously** (requirement R7 — Multi-DB):
+ 
+| SQLite Table | Source file | Separator | Records | Access |
 |---|---|---|---|---|
-| `incendios_historico` | `estadisticasincendiosforestales2015-2024.csv` | `,` | 71,089 | [📂 Descargar](https://drive.google.com/file/d/1Lw4NJHMfVGirmUo500tEtJs3umFJ2XN_/view?usp=sharing) |
-| `incendios_2025` | `2025_Incendios_forestales.csv` | `;` | 7,016 | [📂 Descargar](https://drive.google.com/file/d/1txA6ER9y50yywLCg0jij5w_NFaE2sljp/view?usp=sharing) |
-
-
-
-> ⚠️ Las dos tablas **no tienen los mismos nombres de columna**. Por ejemplo, las hectáreas se llaman `TOTAL_HECTAREAS` en el histórico y `TOTAL_HA` en 2025. El agente maneja esto gracias a la tabla de equivalencias en `get_schema()`.
-
+| `incendios_historico` | `estadisticasincendiosforestales2015-2024.csv` | `,` | 71,089 | [📂 Download](https://drive.google.com/file/d/1Lw4NJHMfVGirmUo500tEtJs3umFJ2XN_/view?usp=sharing) |
+| `incendios_2025` | `2025_Incendios_forestales.csv` | `;` | 7,016 | [📂 Download](https://drive.google.com/file/d/1txA6ER9y50yywLCg0jij5w_NFaE2sljp/view?usp=sharing) |
+ 
+> ⚠️ The two tables **do not share the same column names**. For example, hectares are called `TOTAL_HECTAREAS` in the historical table and `TOTAL_HA` in 2025. The agent handles this through the equivalence table inside `get_schema()`.
+ 
 ---
-
-## ✅ Requisitos cumplidos
-
-| Requisito | Estado | Implementación |
+ 
+## ✅ Requirements met
+ 
+| Requirement | Status | Implementation |
 |---|---|---|
-| **R1** — Conexión a la BD | ✅ | `sqlite3.connect(':memory:')` con 2 CSVs — Celda 3 |
-| **R2** — `execute_sql` | ✅ | Ejecuta SQL y devuelve resultado como texto — Celda 5 |
-| **R3** — `get_schema` | ✅ | Schema completo con tabla de equivalencias — Celda 4 |
-| **R4** — Ciclo ReAct manual | ✅ | Loop `while` sin LangChain ni LlamaIndex — Celda 7 |
-| **R5** — 3 preguntas | ✅ | Análisis temporal, geográfico y multi-BD — Celda 9 |
-| **R6** — Traza visible | ✅ | `💭 PENSAMIENTO → ⚡ ACCION → 👁️ OBSERVACION` — Celda 7 |
-| **R7** — Multi-BD *(opcional)* | ✅ | Cruza `incendios_historico` + `incendios_2025` — Celda 9 |
-
+| **R1** — DB Connection | ✅ | `sqlite3.connect(':memory:')` with 2 CSVs — Cell 3 |
+| **R2** — `execute_sql` | ✅ | Runs SQL and returns result as text — Cell 5 |
+| **R3** — `get_schema` | ✅ | Full schema with column equivalence table — Cell 4 |
+| **R4** — Manual ReAct loop | ✅ | `while` loop without LangChain or LlamaIndex — Cell 7 |
+| **R5** — 3 questions | ✅ | Temporal, geographic and multi-DB analysis — Cell 9 |
+| **R6** — Visible trace | ✅ | `💭 THOUGHT → ⚡ ACTION → 👁️ OBSERVATION` — Cell 7 |
+| **R7** — Multi-DB *(optional)* | ✅ | Crosses `incendios_historico` + `incendios_2025` — Cell 9 |
+ 
 ---
-
-## 💬 Preguntas respondidas por el agente
-
-### Celda 7 — Prueba de funcionamiento
-
-**Pregunta:** ¿Cuántos incendios hay en total en la base histórica y cuántos en 2025?
-
-El agente ejecutó dos consultas separadas y combinó los resultados:
-
+ 
+## 💬 Questions answered by the agent
+ 
+### Cell 7 — Functionality test
+ 
+**Question:** How many wildfires are in the historical database and how many in 2025?
+ 
+The agent ran two separate queries and combined the results:
+ 
 ```
-✅ RESPUESTA: Hay un total de 71,089 incendios en la base histórica
-              y 7,016 incendios en 2025.
+✅ ANSWER: There are 71,089 wildfires in the historical database
+           and 7,016 wildfires in 2025.
 ```
-
-**Pregunta:** ¿Cuál año tiene más incendios?
-
-El agente detectó un error de SQL incompleto en la primera iteración, lo corrigió solo agregando el alias faltante a la subconsulta, y respondió correctamente:
-
+ 
+**Question:** Which year had the most wildfires?
+ 
+The agent detected an incomplete SQL error on the first iteration, self-corrected by adding the missing alias to the subquery, and answered correctly:
+ 
 ```
-✅ RESPUESTA: El año con más incendios es 2017, con un total de 8,896 incendios.
+✅ ANSWER: The year with the most wildfires is 2017,
+           with a total of 8,896 recorded fires.
 ```
-
+ 
 ---
-
-### Celda 9 — Las 3 preguntas requeridas (R5)
-
-#### 🟢 Pregunta 1 — Análisis temporal
-
-**¿Cuál fue el año con mayor número de incendios forestales en el período 2015-2024 y cuántos incendios registró?**
-
-- El agente consultó `incendios_historico`, agrupó por `ANIO` y ordenó descendente.
-- Resolvió en **1 sola iteración**.
-
+ 
+### Cell 9 — The 3 required questions (R5)
+ 
+#### 🟢 Question 1 — Temporal analysis
+ 
+**Which year had the highest number of wildfires in the 2015-2024 period and how many did it record?**
+ 
+- The agent queried `incendios_historico`, grouped by `ANIO` and sorted descending.
+- Solved in **1 single iteration**.
+ 
 ```
-✅ RESPUESTA: El año con mayor número de incendios fue 2017,
-              con un total de 8,896 incendios registrados.
+✅ ANSWER: The year with the most wildfires was 2017,
+           with a total of 8,896 recorded fires.
 ```
-
-#### 🔵 Pregunta 2 — Análisis geográfico
-
-**¿Cuáles son los 5 estados con mayor superficie total afectada en hectáreas en la base histórica 2015-2024?**
-
-- Usó `SUM(COALESCE(TOTAL_HECTAREAS, 0))` para manejar valores nulos correctamente.
-- Resolvió en **1 sola iteración**.
-
+ 
+#### 🔵 Question 2 — Geographic analysis
+ 
+**What are the 5 states with the largest total area affected in hectares in the 2015-2024 historical database?**
+ 
+- Used `SUM(COALESCE(TOTAL_HECTAREAS, 0))` to correctly handle null values.
+- Solved in **1 single iteration**.
+ 
 ```
-✅ RESPUESTA:
+✅ ANSWER:
    1. Guerrero   — 874,687 ha
    2. Jalisco    — 872,254 ha
    3. Chihuahua  — 753,451 ha
    4. Durango    — 491,634 ha
    5. Oaxaca     — 451,837 ha
 ```
-
-#### 🟠 Pregunta 3 — Comparación Multi-BD (R7)
-
-**Compara el total de incendios y hectáreas afectadas de 2025 con el promedio anual del período 2015-2024. ¿Está 2025 por encima o por debajo del promedio histórico?**
-
-- Combinó **las dos tablas** con `UNION ALL`, usando los nombres correctos de columna para cada una.
-- El agente encontró un error de SQL incompleto en la primera iteración, lo corrigió en la segunda usando una subconsulta con `AVG`, y respondió en la tercera.
-
+ 
+#### 🟠 Question 3 — Multi-DB comparison (R7)
+ 
+**Compare the total wildfires and hectares affected in 2025 with the annual average for the 2015-2024 period. Is 2025 above or below the historical average?**
+ 
+- Combined **both tables** with `UNION ALL`, using the correct column names for each.
+- The agent found an incomplete SQL error on the first iteration, corrected it on the second using a subquery with `AVG`, and answered on the third.
+ 
 ```
-                     Incendios    Hectáreas
-Promedio 2015-2024    7,108.9     670,439
-2025 (en curso)       7,016       934,476
+                     Wildfires    Hectares
+Average 2015-2024     7,108.9     670,439
+2025 (ongoing)        7,016       934,476
 ```
-
+ 
 ```
-✅ RESPUESTA: 2025 está ligeramente por DEBAJO del promedio en número
-              de incendios (7,016 vs 7,109), pero significativamente
-              por ENCIMA en hectáreas afectadas (934,476 vs 670,439).
-              Esto indica que en 2025 hay menos incendios pero
-              son más destructivos que el promedio histórico.
+✅ ANSWER: 2025 is slightly BELOW the average in number of wildfires
+           (7,016 vs 7,109), but significantly ABOVE average in
+           hectares affected (934,476 vs 670,439). This indicates
+           that in 2025 there are fewer but more destructive fires
+           than the historical average.
 ```
-
+ 
 ---
-
-## 🔬 Análisis avanzados — Celda 10 (columnas exclusivas de 2025)
-
-> **Nota sobre límite de tokens:** Durante el desarrollo, la Celda 9 agotó el cupo
-> diario gratuito de Groq (100,000 tokens/día), por lo que la Celda 10 se ejecutó
-> con una segunda API Key. Esto ocurrió principalmente por tres razones:
-> 1. El **System Prompt es muy largo** — incluye el schema completo de las dos tablas
->    con ejemplos de datos reales, lo que suma ~2,000 tokens en cada llamada.
-> 2. El **ciclo ReAct acumula historial** — cada iteración reenvía toda la
->    conversación anterior al LLM, haciendo que las llamadas crezcan con cada paso.
-> 3. El **modelo 70B consume más tokens** que modelos más pequeños por la
->    profundidad de sus razonamientos en el bloque PENSAMIENTO.
-
+ 
+## 🔬 Advanced analysis — Cell 10 (exclusive 2025 columns)
+ 
+> **Note on token limits:** During development, Cell 9 exhausted the free daily
+> Groq quota (100,000 tokens/day), so Cell 10 was run using a second API Key.
+> This happened mainly for three reasons:
+> 1. The **System Prompt is very long** — it includes the full schema of both tables
+>    with real data samples, adding ~2,000 tokens per call.
+> 2. The **ReAct cycle accumulates history** — each iteration resends the entire
+>    conversation to the LLM, making calls grow with every step.
+> 3. The **70B model consumes more tokens** than smaller models due to the
+>    depth of its reasoning in the THOUGHT block.
+ 
 ---
-
-### 🔬 Análisis 1 — Total de combatientes en 2025
-
-**¿Cuántos combatientes participaron en total en los incendios de 2025 y cuál fue el promedio de combatientes por incendio?**
-
-- Usó la columna `TOTAL_COMBATIENTES`, exclusiva de `incendios_2025`.
-- Resolvió en **1 sola iteración**.
-
+ 
+### 🔬 Analysis 1 — Total firefighters in 2025
+ 
+**How many firefighters participated in total in the 2025 wildfires and what was the average per fire?**
+ 
+- Used the `TOTAL_COMBATIENTES` column, exclusive to `incendios_2025`.
+- Solved in **1 single iteration**.
+ 
 ```
-✅ RESPUESTA: En 2025 participaron 363,065 combatientes en total,
-              con un promedio de 51.75 combatientes por incendio.
+✅ ANSWER: In 2025, a total of 363,065 firefighters participated
+           in wildfire suppression, with an average of 51.75
+           firefighters per fire.
 ```
-
+ 
 ---
-
-### 🔬 Análisis 2 — Incendios en Áreas Naturales Protegidas
-
-**¿Cuántos incendios de 2025 ocurrieron dentro de áreas naturales protegidas y cuántas hectáreas afectaron?**
-
-- Usó la columna `AREA_NATURAL_PROTEGIDA`, exclusiva de `incendios_2025`.
-- Resolvió en **2 iteraciones** — en la segunda calculó además el promedio de hectáreas por incendio.
-
+ 
+### 🔬 Analysis 2 — Wildfires in Protected Natural Areas
+ 
+**How many 2025 wildfires occurred inside protected natural areas and how many hectares did they affect?**
+ 
+- Used the `AREA_NATURAL_PROTEGIDA` column, exclusive to `incendios_2025`.
+- Solved in **2 iterations** — in the second it also calculated the average hectares per fire.
+ 
 ```
-✅ RESPUESTA: 7,016 incendios afectaron 934,476 hectáreas dentro
-              de áreas naturales protegidas, con un promedio de
-              133.19 hectáreas por incendio.
+✅ ANSWER: 7,016 wildfires affected 934,476 hectares inside
+           protected natural areas, with an average of
+           133.19 hectares per fire.
 ```
-
+ 
 ---
-
-### 🔬 Análisis 3 — Tendencia histórica de hectáreas por incendio (2015–2024)
-
-**¿Cómo ha variado el promedio de hectáreas afectadas por incendio entre 2015 y 2024?**
-
-- Usó `incendios_historico`, agrupó por `ANIO` y calculó el promedio anual.
-- Resolvió en **1 sola iteración**.
-
+ 
+### 🔬 Analysis 3 — Historical trend of hectares per fire (2015–2024)
+ 
+**How has the average hectares affected per wildfire changed between 2015 and 2024?**
+ 
+- Used `incendios_historico`, grouped by `ANIO` and calculated the annual average.
+- Solved in **1 single iteration**.
+ 
 ```
- ANIO  promedio_hectareas
- 2015               23.32
- 2016               32.39
- 2017               81.65
- 2018               70.04
- 2019               85.52
- 2020               64.08
- 2021               90.06
- 2022              109.42
- 2023              137.63
- 2024              208.97
+ YEAR  avg_hectares
+ 2015         23.32
+ 2016         32.39
+ 2017         81.65
+ 2018         70.04
+ 2019         85.52
+ 2020         64.08
+ 2021         90.06
+ 2022        109.42
+ 2023        137.63
+ 2024        208.97
 ```
-
+ 
 ```
-✅ RESPUESTA: El promedio de hectáreas afectadas por incendio muestra
-              una tendencia creciente sostenida. Entre 2015 y 2024
-              el promedio se multiplicó casi 9 veces (de 23 a 209 ha).
-              El salto más drástico fue entre 2023 y 2024, con un
-              aumento del 51.7%, lo que indica que los incendios son
-              cada vez más grandes e intensos año con año.
+✅ ANSWER: The average hectares affected per wildfire shows a sustained
+           upward trend. Between 2015 and 2024 the average grew nearly
+           9x (from 23 to 209 ha). The sharpest jump was between 2023
+           and 2024, with a 51.7% increase, indicating that wildfires
+           are becoming larger and more intense every year.
 ```
-
+ 
 ---
-
-## 🔍 Análisis del ejercicio
-
-### Cómo funciona el ciclo ReAct
-
-El agente sigue un loop de tres pasos en cada iteración:
-
+ 
+## 🔍 Exercise analysis
+ 
+### How the ReAct cycle works
+ 
+The agent follows a three-step loop on each iteration:
+ 
 ```
-💭 PENSAMIENTO  →  El LLM razona qué columnas y tabla usar
+💭 THOUGHT       →  The LLM reasons which columns and table to use
        ↓
-⚡ ACCIÓN        →  Python ejecuta la herramienta (execute_sql o get_schema)
+⚡ ACTION         →  Python executes the tool (execute_sql or get_schema)
        ↓
-👁️ OBSERVACIÓN   →  El resultado se devuelve al LLM como texto
+👁️ OBSERVATION   →  The result is returned to the LLM as text
        ↓
-   (repite hasta RESPUESTA FINAL o máximo 6 iteraciones)
+   (repeats until FINAL ANSWER or maximum 6 iterations)
 ```
-
-### Hallazgos principales
-
-**1. 2017 fue el año más crítico** del período 2015-2024, con 8,896 incendios — aproximadamente un 25% más que el promedio anual de 7,109.
-
-**2. El occidente-norte concentra el daño.** Guerrero y Jalisco superan las 870,000 hectáreas afectadas cada uno, seguidos por Chihuahua y Durango en el norte. Estas cuatro entidades representan la mayor parte de la superficie afectada históricamente.
-
-**3. 2025 muestra una tendencia preocupante.** Con un número de incendios similar al promedio histórico (7,016 vs 7,109), las hectáreas afectadas son un **39% superiores** al promedio (934,476 vs 670,439). Esto sugiere que los incendios de 2025 son de mayor magnitud individual.
-
-**4. Los incendios son cada vez más grandes.** El promedio de hectáreas por incendio pasó de 23 ha en 2015 a 209 ha en 2024 — casi 9 veces más en una década. La tendencia es consistente y acelerada.
-
-**5. El esfuerzo humano es masivo.** En 2025 se movilizaron 363,065 combatientes con un promedio de 51.75 por incendio, lo que refleja la escala del operativo de respuesta.
-
-### Reto técnico superado
-
-Las dos bases de datos tienen columnas con nombres distintos para el mismo concepto (`TOTAL_HECTAREAS` vs `TOTAL_HA`, `ESTADO` vs `ENTIDAD`, `CAUSA` vs `POSIBLE_CAUSA`). El agente resuelve esto gracias a:
-- La **tabla de equivalencias** en `get_schema()` que le explica al LLM las diferencias
-- Los **ejemplos few-shot** en el system prompt que muestran el patrón `UNION ALL` correcto
-- La **capacidad de autocorrección** del ciclo ReAct, que detecta errores SQL y los repara en la siguiente iteración
-
-
+ 
+### Key findings
+ 
+**1. 2017 was the most critical year** of the 2015-2024 period, with 8,896 fires — approximately 25% more than the annual average of 7,109.
+ 
+**2. The west-north region concentrates the damage.** Guerrero and Jalisco each exceed 870,000 hectares affected, followed by Chihuahua and Durango in the north. These four states account for the largest share of historically affected area.
+ 
+**3. 2025 shows a worrying trend.** With a similar number of fires to the historical average (7,016 vs 7,109), the hectares affected are **39% above** average (934,476 vs 670,439). This suggests that 2025 fires are individually larger in scale.
+ 
+**4. Wildfires are getting bigger.** The average hectares per fire went from 23 ha in 2015 to 209 ha in 2024 — nearly 9 times more in a decade. The trend is consistent and accelerating.
+ 
+**5. The human effort is massive.** In 2025, 363,065 firefighters were mobilized with an average of 51.75 per fire, reflecting the scale of the emergency response operation.
+ 
+### Technical challenge overcome
+ 
+The two databases have columns with different names for the same concept (`TOTAL_HECTAREAS` vs `TOTAL_HA`, `ESTADO` vs `ENTIDAD`, `CAUSA` vs `POSIBLE_CAUSA`). The agent handles this through:
+- The **equivalence table** in `get_schema()` that explains the differences to the LLM
+- The **few-shot examples** in the system prompt showing the correct `UNION ALL` pattern
+- The **self-correction capability** of the ReAct cycle, which detects SQL errors and repairs them in the next iteration
+ 
+---
