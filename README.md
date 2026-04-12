@@ -117,6 +117,9 @@ Promedio 2015-2024    7,108.9     670,439
               Esto indica que en 2025 hay menos incendios pero
               son más destructivos que el promedio histórico.
 ```
+
+---
+
 ## 🔬 Análisis avanzados — Celda 10 (columnas exclusivas de 2025)
 
 > **Nota sobre límite de tokens:** Durante el desarrollo, la Celda 9 agotó el cupo
@@ -137,6 +140,12 @@ Promedio 2015-2024    7,108.9     670,439
 
 - Usó la columna `TOTAL_COMBATIENTES`, exclusiva de `incendios_2025`.
 - Resolvió en **1 sola iteración**.
+
+```
+✅ RESPUESTA: En 2025 participaron 363,065 combatientes en total,
+              con un promedio de 51.75 combatientes por incendio.
+```
+
 ---
 
 ### 🔬 Análisis 2 — Incendios en Áreas Naturales Protegidas
@@ -145,6 +154,12 @@ Promedio 2015-2024    7,108.9     670,439
 
 - Usó la columna `AREA_NATURAL_PROTEGIDA`, exclusiva de `incendios_2025`.
 - Resolvió en **2 iteraciones** — en la segunda calculó además el promedio de hectáreas por incendio.
+
+```
+✅ RESPUESTA: 7,016 incendios afectaron 934,476 hectáreas dentro
+              de áreas naturales protegidas, con un promedio de
+              133.19 hectáreas por incendio.
+```
 
 ---
 
@@ -155,6 +170,30 @@ Promedio 2015-2024    7,108.9     670,439
 - Usó `incendios_historico`, agrupó por `ANIO` y calculó el promedio anual.
 - Resolvió en **1 sola iteración**.
 
+```
+ ANIO  promedio_hectareas
+ 2015               23.32
+ 2016               32.39
+ 2017               81.65
+ 2018               70.04
+ 2019               85.52
+ 2020               64.08
+ 2021               90.06
+ 2022              109.42
+ 2023              137.63
+ 2024              208.97
+```
+
+```
+✅ RESPUESTA: El promedio de hectáreas afectadas por incendio muestra
+              una tendencia creciente sostenida. Entre 2015 y 2024
+              el promedio se multiplicó casi 9 veces (de 23 a 209 ha).
+              El salto más drástico fue entre 2023 y 2024, con un
+              aumento del 51.7%, lo que indica que los incendios son
+              cada vez más grandes e intensos año con año.
+```
+
+---
 
 ## 🔍 Análisis del ejercicio
 
@@ -179,6 +218,10 @@ El agente sigue un loop de tres pasos en cada iteración:
 **2. El occidente-norte concentra el daño.** Guerrero y Jalisco superan las 870,000 hectáreas afectadas cada uno, seguidos por Chihuahua y Durango en el norte. Estas cuatro entidades representan la mayor parte de la superficie afectada históricamente.
 
 **3. 2025 muestra una tendencia preocupante.** Con un número de incendios similar al promedio histórico (7,016 vs 7,109), las hectáreas afectadas son un **39% superiores** al promedio (934,476 vs 670,439). Esto sugiere que los incendios de 2025 son de mayor magnitud individual.
+
+**4. Los incendios son cada vez más grandes.** El promedio de hectáreas por incendio pasó de 23 ha en 2015 a 209 ha en 2024 — casi 9 veces más en una década. La tendencia es consistente y acelerada.
+
+**5. El esfuerzo humano es masivo.** En 2025 se movilizaron 363,065 combatientes con un promedio de 51.75 por incendio, lo que refleja la escala del operativo de respuesta.
 
 ### Reto técnico superado
 
