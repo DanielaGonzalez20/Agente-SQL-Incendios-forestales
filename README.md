@@ -143,7 +143,8 @@ Average 2015-2024     7,108.9     670,439
 - Solved in **1 single iteration**.
  
 ```
-✅ ANSWER: In 2025, a total of 363,065 firefighters participated in combating fires, with an average of approximately 51.75 firefighters per fire.
+✅ ANSWER: In 2025, a total of 363,065 firefighters participated in combating fires,
+with an average of approximately 51.75 firefighters per fire.
 
 ```
  
@@ -157,7 +158,9 @@ Average 2015-2024     7,108.9     670,439
 - Solved in **2 iterations** — in the second it also calculated the average hectares per fire.
  
 ```
-✅ ANSWER: According to the query results, a total of 7016 wildfires occurred inside protected natural areas in 2025, affecting a total of 934476.48 hectares. However, please note that the accuracy of these results may be limited by the available data.
+✅ ANSWER: According to the query results, a total of 7016 wildfires occurred
+ inside protected natural areas in 2025, affecting a total of 934476.48 hectares.
+However, please note that the accuracy of these results may be limited by the available data.
 
 ```
  
@@ -185,7 +188,10 @@ Average 2015-2024     7,108.9     670,439
 ```
  
 ```
-✅ ANSWER:The average hectares affected per wildfire in Mexico has increased dramatically from 23.32 hectares in 2015 to 208.97 hectares in 2024, representing a percentage increase of approximately 796.48% over the past decade, with an overall average of 94.31 hectares per fire for the entire period.
+✅ ANSWER:The average hectares affected per wildfire in Mexico has increased dramatically
+from 23.32 hectares in 2015 to 208.97 hectares in 2024, representing a percentage increase
+of approximately 796.48% over the past decade, with an overall average of 94.31 hectares per fire
+for the entire period.
 
 ```
  
