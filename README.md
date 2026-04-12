@@ -1,6 +1,6 @@
 # 🤖 SQL Agent — Mexico Wildfire Data (2015–2025)
  
-**AI Agents Lab · Data Science · Fourth Semester**
+**AI Agents Lab · Data Science · Fourth Semester, Daniela Gonzalez and Belen Dueñas**
  
 This project implements a **ReAct agent** that converts natural language questions into SQL queries, executes them on real wildfire data from Mexico, and responds in Spanish. Built entirely without external frameworks — just Groq + pure Python.
  
