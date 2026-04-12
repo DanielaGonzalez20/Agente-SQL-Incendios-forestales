@@ -117,8 +117,26 @@ Promedio 2015-2024    7,108.9     670,439
               Esto indica que en 2025 hay menos incendios pero
               son más destructivos que el promedio histórico.
 ```
+## 🔬 Análisis avanzados — Celda 10 (columnas exclusivas de 2025)
+
+> **Nota sobre límite de tokens:** Durante el desarrollo, la Celda 9 agotó el cupo
+> diario gratuito de Groq (100,000 tokens/día), por lo que la Celda 10 se ejecutó
+> con una segunda API Key. Esto ocurrió principalmente por tres razones:
+> 1. El **System Prompt es muy largo** — incluye el schema completo de las dos tablas
+>    con ejemplos de datos reales, lo que suma ~2,000 tokens en cada llamada.
+> 2. El **ciclo ReAct acumula historial** — cada iteración reenvía toda la
+>    conversación anterior al LLM, haciendo que las llamadas crezcan con cada paso.
+> 3. El **modelo 70B consume más tokens** que modelos más pequeños por la
+>    profundidad de sus razonamientos en el bloque PENSAMIENTO.
 
 ---
+
+### 🔬 Análisis 1 — Total de combatientes en 2025
+
+**¿Cuántos combatientes participaron en total en los incendios de 2025 y cuál fue el promedio de combatientes por incendio?**
+
+- Usó la columna `TOTAL_COMBATIENTES`, exclusiva de `incendios_2025`.
+- Resolvió en **1 sola iteración**.
 
 ## 🔍 Análisis del ejercicio
 
