@@ -19,12 +19,16 @@ Este proyecto implementa un **agente ReAct** que convierte preguntas en lenguaje
 
 ## 🗄️ Bases de datos
 
+## 🗄️ Bases de datos
+
 El agente trabaja con **dos tablas simultáneamente** (requisito R7 — Multi-BD):
 
-| Tabla SQLite | Archivo fuente | Separador | Registros |
-|---|---|---|---|
-| `incendios_historico` | `estadisticasincendiosforestales2015-2024.csv` | `,` | 71,089 |
-| `incendios_2025` | `2025_Incendios_forestales.csv` | `;` | 7,016 |
+| Tabla SQLite | Archivo fuente | Separador | Registros | Acceso |
+|---|---|---|---|---|
+| `incendios_historico` | `estadisticasincendiosforestales2015-2024.csv` | `,` | 71,089 | [📂 Descargar](https://drive.google.com/file/d/1Lw4NJHMfVGirmUo500tEtJs3umFJ2XN_/view?usp=sharing) |
+| `incendios_2025` | `2025_Incendios_forestales.csv` | `;` | 7,016 | [📂 Descargar](https://drive.google.com/file/d/1txA6ER9y50yywLCg0jij5w_NFaE2sljp/view?usp=sharing) |
+
+
 
 > ⚠️ Las dos tablas **no tienen los mismos nombres de columna**. Por ejemplo, las hectáreas se llaman `TOTAL_HECTAREAS` en el histórico y `TOTAL_HA` en 2025. El agente maneja esto gracias a la tabla de equivalencias en `get_schema()`.
 
