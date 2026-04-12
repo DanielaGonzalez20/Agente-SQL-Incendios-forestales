@@ -137,6 +137,24 @@ Promedio 2015-2024    7,108.9     670,439
 
 - Usó la columna `TOTAL_COMBATIENTES`, exclusiva de `incendios_2025`.
 - Resolvió en **1 sola iteración**.
+---
+
+### 🔬 Análisis 2 — Incendios en Áreas Naturales Protegidas
+
+**¿Cuántos incendios de 2025 ocurrieron dentro de áreas naturales protegidas y cuántas hectáreas afectaron?**
+
+- Usó la columna `AREA_NATURAL_PROTEGIDA`, exclusiva de `incendios_2025`.
+- Resolvió en **2 iteraciones** — en la segunda calculó además el promedio de hectáreas por incendio.
+
+---
+
+### 🔬 Análisis 3 — Tendencia histórica de hectáreas por incendio (2015–2024)
+
+**¿Cómo ha variado el promedio de hectáreas afectadas por incendio entre 2015 y 2024?**
+
+- Usó `incendios_historico`, agrupó por `ANIO` y calculó el promedio anual.
+- Resolvió en **1 sola iteración**.
+
 
 ## 🔍 Análisis del ejercicio
 
